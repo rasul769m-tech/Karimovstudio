@@ -3,552 +3,647 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Polyzombie — APK Yuklab olish</title>
+  <title>PolyStore — GitHub Pages</title>
   <style>
     :root {
-      --bg: #0f0a1a;
-      --card: #1a122b;
-      --card-border: #2e1f4d;
-      --accent: #7cff4f;
-      --accent-dark: #4cc926;
-      --pink: #e86b99;
-      --text: #f3f0fa;
-      --muted: #a699c2;
+      --bg: #0c0f16;
+      --panel: #141925;
+      --panel-2: #1c2333;
+      --text: #eef2ff;
+      --muted: #9aa6c4;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --border: #283249;
+      --ok: #22c55e;
+      --danger: #ef4444;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      background:
-        radial-gradient(circle at top right, #261447 0%, transparent 40%),
-        radial-gradient(circle at bottom left, #1c2e1f 0%, transparent 35%),
-        var(--bg);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
       color: var(--text);
       min-height: 100vh;
       line-height: 1.5;
-      padding-bottom: 40px;
     }
 
-    .container {
-      max-width: 820px;
-      margin: 0 auto;
-      padding: 16px;
-    }
-
-    /* Header & Language Switcher */
     header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(12, 15, 22, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 12px 16px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      padding: 12px 0 24px;
-      border-bottom: 1px solid var(--card-border);
-      margin-bottom: 24px;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
     .brand {
-      font-size: 1.25rem;
       font-weight: 800;
-      letter-spacing: 0.5px;
-      color: var(--accent);
+      font-size: 1.2rem;
+      letter-spacing: 0.4px;
+      color: var(--text);
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
     }
+
+    .brand span { color: var(--accent); }
+
+    .search-wrap {
+      flex: 1;
+      min-width: 180px;
+    }
+
+    .search-wrap input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .search-wrap input:focus { border-color: var(--accent); }
 
     .lang-switch {
       display: flex;
-      gap: 6px;
-      background: var(--card);
+      gap: 4px;
+      background: var(--panel);
       padding: 4px;
       border-radius: 10px;
-      border: 1px solid var(--card-border);
+      border: 1px solid var(--border);
     }
 
     .lang-btn {
-      background: transparent;
       border: none;
+      background: transparent;
       color: var(--muted);
       padding: 6px 10px;
       border-radius: 7px;
-      font-size: 0.85rem;
-      font-weight: 600;
+      font-weight: 700;
+      font-size: 0.8rem;
       cursor: pointer;
     }
 
     .lang-btn.active {
       background: var(--accent);
-      color: #0b1407;
+      color: #fff;
     }
 
-    /* App Card */
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px 16px 56px;
+    }
+
+    .section-title {
+      font-size: 1.35rem;
+      margin-bottom: 16px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
     .card {
-      background: var(--card);
-      border: 1px solid var(--card-border);
-      border-radius: 16px;
-      padding: 20px;
-      margin-bottom: 20px;
-    }
-
-    .app-hero {
-      display: flex;
-      gap: 18px;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-
-    .app-icon-link {
-      display: block;
-      width: 112px;
-      height: 112px;
-      border-radius: 24px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
       overflow: hidden;
-      border: 2px solid var(--accent);
-      flex-shrink: 0;
       cursor: pointer;
-      transition: transform 0.15s ease;
-      background: #120c21;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+      display: flex;
+      flex-direction: column;
     }
 
-    .app-icon-link:hover {
-      transform: scale(1.04);
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
     }
 
-    .app-icon-link img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
+    .cover {
+      height: 150px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.6rem;
+      font-weight: 900;
+      color: #fff;
+      text-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
     }
 
-    .app-info {
+    .card-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
       flex: 1;
-      min-width: 220px;
     }
 
-    .app-title {
-      font-size: 1.8rem;
-      font-weight: 800;
-      margin-bottom: 4px;
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
     }
 
-    .app-meta {
+    .badge {
+      font-size: 0.75rem;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
       color: var(--muted);
-      font-size: 0.92rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .card-desc {
+      color: var(--muted);
+      font-size: 0.9rem;
+      flex: 1;
+    }
+
+    .card-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--panel);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      margin-bottom: 18px;
+    }
+
+    .detail-box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .detail-cover {
+      height: 210px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.4rem;
+      font-weight: 900;
+      color: #fff;
+    }
+
+    .detail-content { padding: 22px; }
+
+    .detail-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
       margin-bottom: 14px;
     }
 
     .download-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
       background: var(--accent);
-      color: #0b1407;
-      text-decoration: none;
-      font-weight: 800;
-      padding: 12px 22px;
-      border-radius: 12px;
+      color: #fff;
       border: none;
-      cursor: pointer;
-      font-size: 1rem;
-      transition: background 0.15s ease;
-    }
-
-    .download-btn:hover {
-      background: var(--accent-dark);
-    }
-
-    .hint {
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-top: 8px;
-    }
-
-    /* Info Grid */
-    .specs {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      gap: 12px;
-      margin-top: 18px;
-      padding-top: 16px;
-      border-top: 1px solid var(--card-border);
-    }
-
-    .spec-item {
-      background: rgba(15, 10, 26, 0.55);
-      padding: 10px 12px;
+      padding: 12px 24px;
       border-radius: 10px;
-      border: 1px solid var(--card-border);
-    }
-
-    .spec-label {
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-
-    .spec-value {
-      font-size: 0.98rem;
+      font-size: 1rem;
       font-weight: 700;
-      color: var(--text);
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
     }
 
-    /* Comments Section */
-    .section-title {
-      font-size: 1.2rem;
-      font-weight: 700;
-      margin-bottom: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+    .download-btn:hover { background: var(--accent-hover); }
+
+    .status-msg {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      color: var(--ok);
+      min-height: 22px;
     }
 
-    .badge {
-      background: var(--pink);
-      color: #1c0811;
-      font-size: 0.78rem;
-      font-weight: 800;
-      padding: 2px 9px;
-      border-radius: 999px;
+    .comments-box {
+      margin-top: 24px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
     }
 
     .comment-form {
       display: flex;
       flex-direction: column;
       gap: 10px;
-      margin-bottom: 20px;
+      margin: 14px 0 22px;
     }
 
     .comment-form input,
     .comment-form textarea {
       width: 100%;
-      background: #120c21;
-      border: 1px solid var(--card-border);
-      color: var(--text);
-      padding: 11px 14px;
+      padding: 10px 12px;
       border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      font-family: inherit;
       font-size: 0.95rem;
       outline: none;
     }
 
-    .comment-form input:focus,
-    .comment-form textarea:focus {
-      border-color: var(--accent);
-    }
-
-    .comment-form textarea {
-      min-height: 84px;
-      resize: vertical;
-    }
+    .comment-form textarea { min-height: 85px; resize: vertical; }
 
     .submit-btn {
       align-self: flex-start;
-      background: var(--accent);
-      color: #0b1407;
-      border: none;
-      padding: 10px 20px;
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--accent);
+      padding: 9px 18px;
       border-radius: 10px;
-      font-weight: 800;
+      font-weight: 600;
       cursor: pointer;
     }
 
-    .comment-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
     .comment-item {
-      background: rgba(15, 10, 26, 0.6);
-      border: 1px solid var(--card-border);
-      border-radius: 12px;
-      padding: 12px 14px;
+      border-top: 1px solid var(--border);
+      padding: 12px 0;
     }
 
     .comment-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 6px;
-      font-size: 0.88rem;
-    }
-
-    .comment-author {
-      font-weight: 700;
-      color: var(--accent);
-    }
-
-    .comment-date {
+      font-size: 0.85rem;
       color: var(--muted);
-      font-size: 0.78rem;
+      margin-bottom: 4px;
     }
 
-    .comment-text {
-      font-size: 0.94rem;
-      color: var(--text);
-      white-space: pre-wrap;
-      word-break: break-word;
+    .comment-author { font-weight: 700; color: var(--text); }
+
+    .del-btn {
+      background: transparent;
+      border: none;
+      color: var(--danger);
+      cursor: pointer;
+      font-size: 0.8rem;
     }
 
-    .empty-msg {
-      color: var(--muted);
-      font-size: 0.9rem;
-      text-align: center;
-      padding: 14px 0;
-    }
-
-    /* Toast */
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--accent);
-      color: #0b1407;
-      font-weight: 700;
-      padding: 10px 18px;
-      border-radius: 10px;
-      display: none;
-      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
-      z-index: 100;
-    }
+    .empty { color: var(--muted); padding: 24px 0; }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div class="brand">POLYZOMBIE</div>
-      <div class="lang-switch">
-        <button class="lang-btn active" data-lang="uz">O'Z</button>
+  <header>
+    <div class="nav">
+      <a class="brand" id="homeLink">Poly<span>Store</span></a>
+      <div class="search-wrap">
+        <input id="searchInput" type="search" autocomplete="off" />
+      </div>
+      <div class="lang-switch" aria-label="Language">
+        <button class="lang-btn active" data-lang="uz">UZ</button>
         <button class="lang-btn" data-lang="en">EN</button>
         <button class="lang-btn" data-lang="ru">RU</button>
       </div>
-    </header>
+    </div>
+  </header>
 
-    <!-- App Download Card -->
-    <section class="card">
-      <div class="app-hero">
-        <!-- Ilova rasmini (icon) bosganda APK yuklab olinadi -->
-        <a href="./polyzombie.apk" download="Polyzombie.apk" class="app-icon-link" id="iconDownload" title="Download APK">
-          <img src="./icon.png" alt="Polyzombie Icon" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%231a122b%22/><text x=%2250%22 y=%2257%22 font-size=%2242%22 text-anchor=%22middle%22 fill=%22%237cff4f%22>Z</text></svg>'" />
-        </a>
-
-        <div class="app-info">
-          <h1 class="app-title">Polyzombie</h1>
-          <p class="app-meta" id="tagline">Low-poly zombi o‘yini • Offline • Yengil APK</p>
-          <a href="./polyzombie.apk" download="Polyzombie.apk" class="download-btn" id="mainDownload">
-            ⬇ <span id="btnDownloadText">APK yuklab olish</span>
-          </a>
-          <p class="hint" id="iconHint">Ilova belgisini (icon) bosib ham yuklab olishingiz mumkin.</p>
-        </div>
-      </div>
-
-      <div class="specs">
-        <div class="spec-item">
-          <div class="spec-label" id="lblVersion">Versiya</div>
-          <div class="spec-value">v1.0.0</div>
-        </div>
-        <div class="spec-item">
-          <div class="spec-label" id="lblSize">Hajmi</div>
-          <div class="spec-value">24 MB</div>
-        </div>
-        <div class="spec-item">
-          <div class="spec-label" id="lblAndroid">Android</div>
-          <div class="spec-value">7.0+</div>
-        </div>
-        <div class="spec-item">
-          <div class="spec-label" id="lblMode">Rejim</div>
-          <div class="spec-value" id="valMode">Offline</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Comments Card -->
-    <section class="card">
-      <div class="section-title">
-        <span id="commentsHeading">Izohlar</span>
-        <span class="badge" id="commentCount">0</span>
-      </div>
-
-      <form class="comment-form" id="commentForm">
-        <input type="text" id="authorInput" placeholder="Ismingiz" maxlength="32" required />
-        <textarea id="commentInput" placeholder="O‘yin haqida fikringizni yozing..." maxlength="400" required></textarea>
-        <button type="submit" class="submit-btn" id="submitCommentBtn">Yuborish</button>
-      </form>
-
-      <div class="comment-list" id="commentList"></div>
-    </section>
-  </div>
-
-  <div class="toast" id="toast"></div>
+  <main id="app"></main>
 
   <script>
-    const translations = {
+    // Fayl manzillarini (downloads/...) o'zingizning APK/ZIP fayllaringizga moslang
+    const APPS = [
+      {
+        id: "poly-zombie",
+        title: "Poly Zombie",
+        version: "v1.0",
+        size: "42 MB",
+        platform: "Android / Web",
+        gradient: "linear-gradient(135deg, #16a34a, #0f766e)",
+        icon: "PZ",
+        downloadUrl: "./downloads/poly-zombie.apk",
+        fileName: "poly-zombie.apk",
+        category: { uz: "Omon qolish", en: "Survival", ru: "Выживание" },
+        short: {
+          uz: "Past poligonli zombi shooter o'yini.",
+          en: "Low-poly zombie survival shooter.",
+          ru: "Low-poly зомби-шутер на выживание."
+        },
+        desc: {
+          uz: "Zombi to'lqinlariga qarshi kurashing, qurollarni yangilang va tez o'yin rejimida omon qoling.",
+          en: "Fight zombie waves, upgrade weapons, and survive fast-paced arenas.",
+          ru: "Сражайтесь с волнами зомби, улучшайте оружие и выживайте на аренах."
+        }
+      },
+      {
+        id: "poly-strike",
+        title: "Poly Strike",
+        version: "v1.0",
+        size: "48 MB",
+        platform: "Android / Web",
+        gradient: "linear-gradient(135deg, #2563eb, #7c3aed)",
+        icon: "PS",
+        downloadUrl: "./downloads/poly-strike.apk",
+        fileName: "poly-strike.apk",
+        category: { uz: "Action", en: "Action", ru: "Экшен" },
+        short: {
+          uz: "Dinamik taktik va tezkor otishma o'yini.",
+          en: "Fast-paced tactical poly shooter.",
+          ru: "Динамичный тактический шутер."
+        },
+        desc: {
+          uz: "Qisqa raundlar, qulay boshqaruv va yengil optimallashtirilgan Poly Strike versiyasi.",
+          en: "Short rounds, responsive controls, and lightweight optimization for Poly Strike.",
+          ru: "Короткие раунды, удобное управление и лёгкая оптимизация Poly Strike."
+        }
+      }
+    ];
+
+    const UI = {
       uz: {
-        tagline: "Low-poly zombi o‘yini • Offline • Yengil APK",
-        btnDownload: "APK yuklab olish",
-        iconHint: "Ilova belgisini (icon) bosib ham yuklab olishingiz mumkin.",
-        lblVersion: "Versiya",
-        lblSize: "Hajmi",
-        lblAndroid: "Android",
-        lblMode: "Rejim",
-        valMode: "Offline",
-        commentsHeading: "Izohlar",
-        authorPlaceholder: "Ismingiz",
-        commentPlaceholder: "O‘yin haqida fikringizni yozing...",
-        submitBtn: "Yuborish",
-        emptyComments: "Hozircha izohlar yo‘q. Birinchi bo‘lib yozing!",
-        downloadStarted: "Yuklab olish boshlandi: Polyzombie.apk",
-        commentAdded: "Izohingiz qo‘shildi!"
+        title: "Ilovalar va o'yinlar",
+        search: "Ilova yoki o'yin qidirish...",
+        empty: "Hech narsa topilmadi.",
+        back: "Bosh menyuga qaytish",
+        download: "Yuklab olish",
+        downloading: "Yuklab olish boshlandi:",
+        comments: "Kommentariyalar",
+        namePh: "Ismingiz (ixtiyoriy)",
+        commentPh: "Kommentariya yozing...",
+        send: "Yuborish",
+        noComments: "Hali kommentariya yo'q. Birinchi bo'lib yozing!",
+        anon: "Mehmon",
+        del: "O'chirish",
+        version: "Versiya",
+        size: "Hajm",
+        platform: "Platforma"
       },
       en: {
-        tagline: "Low-poly zombie game • Offline • Lightweight APK",
-        btnDownload: "Download APK",
-        iconHint: "You can also tap the app icon to start downloading.",
-        lblVersion: "Version",
-        lblSize: "Size",
-        lblAndroid: "Android",
-        lblMode: "Mode",
-        valMode: "Offline",
-        commentsHeading: "Comments",
-        authorPlaceholder: "Your name",
-        commentPlaceholder: "Write your feedback about the game...",
-        submitBtn: "Post",
-        emptyComments: "No comments yet. Be the first to comment!",
-        downloadStarted: "Download started: Polyzombie.apk",
-        commentAdded: "Comment posted!"
+        title: "Apps & Games",
+        search: "Search apps or games...",
+        empty: "Nothing found.",
+        back: "Back to home",
+        download: "Download",
+        downloading: "Download started:",
+        comments: "Comments",
+        namePh: "Your name (optional)",
+        commentPh: "Write a comment...",
+        send: "Post comment",
+        noComments: "No comments yet. Be the first!",
+        anon: "Guest",
+        del: "Delete",
+        version: "Version",
+        size: "Size",
+        platform: "Platform"
       },
       ru: {
-        tagline: "Low-poly зомби-игра • Офлайн • Лёгкий APK",
-        btnDownload: "Скачать APK",
-        iconHint: "Вы также можете нажать на иконку, чтобы скачать игру.",
-        lblVersion: "Версия",
-        lblSize: "Размер",
-        lblAndroid: "Android",
-        lblMode: "Режим",
-        valMode: "Офлайн",
-        commentsHeading: "Комментарии",
-        authorPlaceholder: "Ваше имя",
-        commentPlaceholder: "Напишите отзыв об игре...",
-        submitBtn: "Отправить",
-        emptyComments: "Комментариев пока нет. Будьте первым!",
-        downloadStarted: "Загрузка началась: Polyzombie.apk",
-        commentAdded: "Комментарий добавлен!"
+        title: "Приложения и игры",
+        search: "Поиск приложений или игр...",
+        empty: "Ничего не найдено.",
+        back: "На главную",
+        download: "Скачать",
+        downloading: "Загрузка началась:",
+        comments: "Комментарии",
+        namePh: "Ваше имя (необязательно)",
+        commentPh: "Напишите комментарий...",
+        send: "Отправить",
+        noComments: "Комментариев пока нет. Будьте первым!",
+        anon: "Гость",
+        del: "Удалить",
+        version: "Версия",
+        size: "Размер",
+        platform: "Платформа"
       }
     };
 
-    let currentLang = localStorage.getItem("pz_lang") || "uz";
+    let lang = localStorage.getItem("polystore_lang") || "uz";
+    let query = "";
+    let activeAppId = null;
 
-    function applyLanguage(lang) {
-      currentLang = lang;
-      localStorage.setItem("pz_lang", lang);
-      const t = translations[lang];
-      document.documentElement.lang = lang;
+    const appEl = document.getElementById("app");
+    const searchInput = document.getElementById("searchInput");
 
-      document.getElementById("tagline").textContent = t.tagline;
-      document.getElementById("btnDownloadText").textContent = t.btnDownload;
-      document.getElementById("iconHint").textContent = t.iconHint;
-      document.getElementById("lblVersion").textContent = t.lblVersion;
-      document.getElementById("lblSize").textContent = t.lblSize;
-      document.getElementById("lblAndroid").textContent = t.lblAndroid;
-      document.getElementById("lblMode").textContent = t.lblMode;
-      document.getElementById("valMode").textContent = t.valMode;
-      document.getElementById("commentsHeading").textContent = t.commentsHeading;
-      document.getElementById("authorInput").placeholder = t.authorPlaceholder;
-      document.getElementById("commentInput").placeholder = t.commentPlaceholder;
-      document.getElementById("submitCommentBtn").textContent = t.submitBtn;
-
-      document.querySelectorAll(".lang-btn").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.lang === lang);
-      });
-
-      renderComments();
+    function esc(str) {
+      return String(str).replace(/[&<>"']/g, (m) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
     }
 
-    function showToast(msg) {
-      const toast = document.getElementById("toast");
-      toast.textContent = msg;
-      toast.style.display = "block";
-      clearTimeout(window.toastTimer);
-      window.toastTimer = setTimeout(() => {
-        toast.style.display = "none";
-      }, 2400);
-    }
-
-    document.querySelectorAll(".lang-btn").forEach((btn) => {
-      btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
-    });
-
-    ["iconDownload", "mainDownload"].forEach((id) => {
-      document.getElementById(id).addEventListener("click", () => {
-        showToast(translations[currentLang].downloadStarted);
-      });
-    });
-
-    // Comments (saved in browser localStorage)
-    const STORAGE_KEY = "polyzombie_comments";
-
-    function loadComments() {
+    function getComments(appId) {
       try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+        return JSON.parse(localStorage.getItem("polystore_comments_" + appId) || "[]");
       } catch {
         return [];
       }
     }
 
-    function saveComments(list) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    function saveComments(appId, list) {
+      localStorage.setItem("polystore_comments_" + appId, JSON.stringify(list));
     }
 
-    function escapeHtml(str) {
-      const div = document.createElement("div");
-      div.textContent = str;
-      return div.innerHTML;
+    function syncLangButtons() {
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.lang === lang);
+      });
+      searchInput.placeholder = UI[lang].search;
+      document.documentElement.lang = lang;
     }
 
-    function renderComments() {
-      const list = loadComments();
-      const container = document.getElementById("commentList");
-      document.getElementById("commentCount").textContent = list.length;
-
-      if (list.length === 0) {
-        container.innerHTML = `<div class="empty-msg">${translations[currentLang].emptyComments}</div>`;
-        return;
+    function render() {
+      syncLangButtons();
+      if (activeAppId) {
+        const item = APPS.find((a) => a.id === activeAppId);
+        if (item) {
+          renderDetail(item);
+          return;
+        }
+        activeAppId = null;
       }
-
-      container.innerHTML = list
-        .map(
-          (c) => `
-          <div class="comment-item">
-            <div class="comment-head">
-              <span class="comment-author">${escapeHtml(c.author)}</span>
-              <span class="comment-date">${escapeHtml(c.date)}</span>
-            </div>
-            <div class="comment-text">${escapeHtml(c.text)}</div>
-          </div>`
-        )
-        .join("");
+      renderHome();
     }
 
-    document.getElementById("commentForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const author = document.getElementById("authorInput").value.trim();
-      const text = document.getElementById("commentInput").value.trim();
-      if (!author || !text) return;
+    function renderHome() {
+      const t = UI[lang];
+      const q = query.trim().toLowerCase();
+      const filtered = APPS.filter((a) =>
+        a.title.toLowerCase().includes(q) ||
+        a.category[lang].toLowerCase().includes(q) ||
+        a.short[lang].toLowerCase().includes(q)
+      );
 
-      const list = loadComments();
-      const now = new Date();
-      const dateStr = now.toLocaleDateString() + " " + now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      appEl.innerHTML = `
+        <h1 class="section-title">${t.title}</h1>
+        ${
+          filtered.length === 0
+            ? `<p class="empty">${t.empty}</p>`
+            : `<div class="grid">
+                ${filtered.map((a) => `
+                  <article class="card" data-id="${a.id}">
+                    <div class="cover" style="background:${a.gradient}">${a.icon}</div>
+                    <div class="card-body">
+                      <div class="card-top">
+                        <h3>${esc(a.title)}</h3>
+                        <span class="badge">${esc(a.category[lang])}</span>
+                      </div>
+                      <p class="card-desc">${esc(a.short[lang])}</p>
+                      <div class="card-meta">
+                        <span>${a.version}</span>
+                        <span>${a.size}</span>
+                      </div>
+                    </div>
+                  </article>
+                `).join("")}
+              </div>`
+        }
+      `;
 
-      list.unshift({ author, text, date: dateStr });
-      saveComments(list);
+      appEl.querySelectorAll(".card").forEach((card) => {
+        card.addEventListener("click", () => {
+          activeAppId = card.dataset.id;
+          render();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+    }
 
-      document.getElementById("commentInput").value = "";
-      renderComments();
-      showToast(translations[currentLang].commentAdded);
+    function renderDetail(a) {
+      const t = UI[lang];
+      const comments = getComments(a.id);
+
+      appEl.innerHTML = `
+        <button class="back-btn" id="backBtn">← ${t.back}</button>
+        <section class="detail-box">
+          <div class="detail-cover" style="background:${a.gradient}">${a.icon}</div>
+          <div class="detail-content">
+            <div class="detail-header">
+              <div>
+                <h1>${esc(a.title)}</h1>
+                <p class="card-meta" style="gap:14px;justify-content:flex-start;margin-top:6px;">
+                  <span>${t.version}: <b>${esc(a.version)}</b></span>
+                  <span>${t.size}: <b>${esc(a.size)}</b></span>
+                  <span>${t.platform}: <b>${esc(a.platform)}</b></span>
+                </p>
+              </div>
+              <button class="download-btn" id="dlBtn">⬇ ${t.download}</button>
+            </div>
+            <p>${esc(a.desc[lang])}</p>
+            <div class="status-msg" id="dlStatus"></div>
+          </div>
+        </section>
+
+        <section class="comments-box">
+          <h2>${t.comments} (${comments.length})</h2>
+          <form class="comment-form" id="commentForm">
+            <input id="cAuthor" type="text" maxlength="40" placeholder="${t.namePh}" />
+            <textarea id="cText" required maxlength="500" placeholder="${t.commentPh}"></textarea>
+            <button class="submit-btn" type="submit">${t.send}</button>
+          </form>
+          <div id="commentList">
+            ${
+              comments.length === 0
+                ? `<p class="empty">${t.noComments}</p>`
+                : comments.map((c) => `
+                    <div class="comment-item" data-cid="${c.id}">
+                      <div class="comment-head">
+                        <span class="comment-author">${esc(c.author || t.anon)}</span>
+                        <div>
+                          <span>${esc(c.date)}</span>
+                          <button class="del-btn" data-del="${c.id}">${t.del}</button>
+                        </div>
+                      </div>
+                      <p>${esc(c.text)}</p>
+                    </div>
+                  `).join("")
+            }
+          </div>
+        </section>
+      `;
+
+      document.getElementById("backBtn").addEventListener("click", () => {
+        activeAppId = null;
+        render();
+      });
+
+      document.getElementById("dlBtn").addEventListener("click", () => {
+        const link = document.createElement("a");
+        link.href = a.downloadUrl;
+        link.download = a.fileName;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        document.getElementById("dlStatus").textContent = `${t.downloading} ${a.fileName}`;
+      });
+
+      document.getElementById("commentForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const author = document.getElementById("cAuthor").value.trim();
+        const text = document.getElementById("cText").value.trim();
+        if (!text) return;
+
+        const next = [{
+          id: Date.now().toString(36),
+          author,
+          text,
+          date: new Date().toLocaleString()
+        }, ...getComments(a.id)];
+
+        saveComments(a.id, next);
+        renderDetail(a);
+      });
+
+      document.querySelectorAll(".del-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const next = getComments(a.id).filter((c) => c.id !== btn.dataset.del);
+          saveComments(a.id, next);
+          renderDetail(a);
+        });
+      });
+    }
+
+    document.getElementById("homeLink").addEventListener("click", () => {
+      activeAppId = null;
+      query = "";
+      searchInput.value = "";
+      render();
     });
 
-    applyLanguage(currentLang);
+    searchInput.addEventListener("input", (e) => {
+      query = e.target.value;
+      activeAppId = null;
+      render();
+    });
+
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        lang = btn.dataset.lang;
+        localStorage.setItem("polystore_lang", lang);
+        render();
+      });
+    });
+
+    render();
   </script>
 </body>
 </html>
