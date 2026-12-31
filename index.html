@@ -2,645 +2,721 @@
 <html lang="uz">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PolyStore — GitHub Pages</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Karimov studio</title>
   <style>
     :root {
-      --bg: #0c0f16;
-      --panel: #141925;
-      --panel-2: #1c2333;
-      --text: #eef2ff;
-      --muted: #9aa6c4;
-      --accent: #3b82f6;
-      --accent-hover: #2563eb;
-      --border: #283249;
-      --ok: #22c55e;
-      --danger: #ef4444;
+      --bg-1: #0b1020;
+      --bg-2: #192a56;
+      --accent: #4ea8ff;
+      --accent-2: #9b6dff;
+      --glass: rgba(255, 255, 255, 0.12);
+      --glass-strong: rgba(255, 255, 255, 0.19);
+      --border: rgba(255, 255, 255, 0.26);
+      --text: #f8fafc;
+      --muted: rgba(248, 250, 252, 0.72);
+      --radius-lg: 24px;
+      --radius-md: 18px;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
 
     body {
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: var(--bg);
+      margin: 0;
+      min-height: 100dvh;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
       color: var(--text);
-      min-height: 100vh;
-      line-height: 1.5;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(78, 168, 255, 0.42), transparent 42%),
+        radial-gradient(circle at 88% 20%, rgba(155, 109, 255, 0.36), transparent 45%),
+        radial-gradient(circle at 50% 95%, rgba(16, 185, 129, 0.22), transparent 50%),
+        linear-gradient(160deg, var(--bg-1), var(--bg-2));
+      padding-bottom: calc(96px + env(safe-area-inset-bottom));
+      overflow-x: hidden;
     }
 
-    header {
+    .glass {
+      background: var(--glass);
+      backdrop-filter: blur(22px) saturate(165%);
+      -webkit-backdrop-filter: blur(22px) saturate(165%);
+      border: 1px solid var(--border);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.32),
+        0 14px 36px rgba(0, 0, 0, 0.28);
+    }
+
+    /* Topbar */
+    .topbar {
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(12, 15, 22, 0.92);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 12px 16px;
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 12px;
-      flex-wrap: wrap;
+      padding: calc(14px + env(safe-area-inset-top)) 16px 14px;
+      background: rgba(11, 16, 32, 0.45);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
     }
-
-    .brand {
-      font-weight: 800;
-      font-size: 1.2rem;
-      letter-spacing: 0.4px;
-      color: var(--text);
-      text-decoration: none;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .brand span { color: var(--accent); }
-
-    .search-wrap {
-      flex: 1;
-      min-width: 180px;
-    }
-
-    .search-wrap input {
-      width: 100%;
-      padding: 10px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--panel);
-      color: var(--text);
-      font-size: 0.95rem;
-      outline: none;
-    }
-
-    .search-wrap input:focus { border-color: var(--accent); }
 
     .lang-switch {
-      display: flex;
-      gap: 4px;
-      background: var(--panel);
-      padding: 4px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
     }
 
     .lang-btn {
       border: none;
       background: transparent;
       color: var(--muted);
-      padding: 6px 10px;
-      border-radius: 7px;
+      font-size: 12px;
       font-weight: 700;
-      font-size: 0.8rem;
+      padding: 6px 10px;
+      border-radius: 999px;
       cursor: pointer;
+      transition: 0.2s ease;
     }
 
     .lang-btn.active {
-      background: var(--accent);
+      background: rgba(255, 255, 255, 0.26);
       color: #fff;
     }
 
-    main {
-      max-width: 1100px;
+    .studio-badge {
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.3px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .container {
+      max-width: 920px;
       margin: 0 auto;
-      padding: 24px 16px 56px;
+      padding: 18px 16px 24px;
     }
 
-    .section-title {
-      font-size: 1.35rem;
-      margin-bottom: 16px;
+    /* Search view */
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: 999px;
+      margin-bottom: 18px;
     }
 
+    .search-box input {
+      width: 100%;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: var(--text);
+      font-size: 15px;
+    }
+
+    .search-box input::placeholder {
+      color: var(--muted);
+    }
+
+    /* Home apps grid: ONLY image + name */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
       gap: 16px;
     }
 
-    .card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-      cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.15s ease;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .card:hover {
-      transform: translateY(-3px);
-      border-color: var(--accent);
-    }
-
-    .cover {
-      height: 150px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2.6rem;
-      font-weight: 900;
-      color: #fff;
-      text-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
-    }
-
-    .card-body {
+    .app-tile {
+      border-radius: var(--radius-lg);
       padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      flex: 1;
-    }
-
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .badge {
-      font-size: 0.75rem;
-      background: var(--panel-2);
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.22s ease, background 0.22s ease;
       border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 2px 8px;
-      border-radius: 999px;
     }
 
-    .card-desc {
-      color: var(--muted);
-      font-size: 0.9rem;
-      flex: 1;
+    .app-tile:hover {
+      transform: translateY(-4px);
+      background: var(--glass-strong);
     }
 
-    .card-meta {
-      font-size: 0.8rem;
-      color: var(--muted);
-      display: flex;
-      justify-content: space-between;
+    .app-tile img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+      display: block;
+      margin-bottom: 10px;
+      background: rgba(255, 255, 255, 0.08);
     }
 
+    .app-name {
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.25;
+      word-break: break-word;
+    }
+
+    /* Detail view */
     .back-btn {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: var(--panel);
-      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 999px;
       border: 1px solid var(--border);
-      padding: 8px 14px;
-      border-radius: 10px;
+      background: var(--glass);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
       cursor: pointer;
-      font-size: 0.9rem;
+      margin-bottom: 16px;
+    }
+
+    .detail-card {
+      border-radius: var(--radius-lg);
+      padding: 20px;
+    }
+
+    .detail-head {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      flex-wrap: wrap;
       margin-bottom: 18px;
     }
 
-    .detail-box {
-      background: var(--panel);
+    .detail-head img {
+      width: 96px;
+      height: 96px;
+      border-radius: 22px;
+      object-fit: cover;
       border: 1px solid var(--border);
-      border-radius: 16px;
-      overflow: hidden;
     }
 
-    .detail-cover {
-      height: 210px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 3.4rem;
-      font-weight: 900;
-      color: #fff;
-    }
-
-    .detail-content { padding: 22px; }
-
-    .detail-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 16px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
+    .detail-title {
+      margin: 0 0 8px;
+      font-size: 24px;
     }
 
     .download-btn {
-      background: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
       color: #fff;
-      border: none;
-      padding: 12px 24px;
-      border-radius: 10px;
-      font-size: 1rem;
+      font-size: 15px;
       font-weight: 700;
-      cursor: pointer;
       text-decoration: none;
-      display: inline-block;
+      cursor: pointer;
     }
 
-    .download-btn:hover { background: var(--accent-hover); }
-
-    .status-msg {
-      margin-top: 10px;
-      font-size: 0.9rem;
-      color: var(--ok);
-      min-height: 22px;
+    .section-box {
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
     }
 
-    .comments-box {
-      margin-top: 24px;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 22px;
+    .stars {
+      display: inline-flex;
+      gap: 6px;
+      font-size: 28px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .star {
+      color: rgba(255, 255, 255, 0.28);
+      transition: transform 0.15s ease, color 0.15s ease;
+    }
+
+    .star.active {
+      color: #fbbf24;
+    }
+
+    .star:hover {
+      transform: scale(1.12);
+    }
+
+    .rating-meta {
+      margin-top: 6px;
+      font-size: 13px;
+      color: var(--muted);
     }
 
     .comment-form {
       display: flex;
       flex-direction: column;
       gap: 10px;
-      margin: 14px 0 22px;
+      margin-top: 12px;
     }
 
     .comment-form input,
     .comment-form textarea {
       width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
+      border-radius: 16px;
       border: 1px solid var(--border);
-      background: var(--panel-2);
+      background: rgba(255, 255, 255, 0.08);
       color: var(--text);
+      padding: 12px 14px;
+      font-size: 14px;
       font-family: inherit;
-      font-size: 0.95rem;
       outline: none;
     }
 
-    .comment-form textarea { min-height: 85px; resize: vertical; }
+    .comment-form textarea {
+      min-height: 86px;
+      resize: vertical;
+    }
 
     .submit-btn {
       align-self: flex-start;
-      background: var(--panel-2);
-      color: var(--text);
-      border: 1px solid var(--accent);
-      padding: 9px 18px;
-      border-radius: 10px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
       font-weight: 600;
       cursor: pointer;
     }
 
-    .comment-item {
-      border-top: 1px solid var(--border);
-      padding: 12px 0;
+    .comments-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
     }
 
-    .comment-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.85rem;
-      color: var(--muted);
+    .comment-item {
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .comment-author {
+      font-size: 13px;
+      font-weight: 700;
       margin-bottom: 4px;
     }
 
-    .comment-author { font-weight: 700; color: var(--text); }
-
-    .del-btn {
-      background: transparent;
-      border: none;
-      color: var(--danger);
-      cursor: pointer;
-      font-size: 0.8rem;
+    .comment-text {
+      font-size: 14px;
+      line-height: 1.45;
+      color: var(--muted);
+      margin: 0;
+      white-space: pre-wrap;
     }
 
-    .empty { color: var(--muted); padding: 24px 0; }
+    /* iPhone-style floating bottom dock */
+    .dock-wrap {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: calc(14px + env(safe-area-inset-bottom));
+      z-index: 30;
+      display: flex;
+      justify-content: center;
+      padding: 0 18px;
+      pointer-events: none;
+    }
+
+    .dock {
+      pointer-events: auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      width: min(340px, 100%);
+      padding: 6px;
+      border-radius: 999px;
+    }
+
+    .dock-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .dock-btn.active {
+      background: rgba(255, 255, 255, 0.24);
+      color: #fff;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 40px 16px;
+    }
   </style>
 </head>
 <body>
-  <header>
-    <div class="nav">
-      <a class="brand" id="homeLink">Poly<span>Store</span></a>
-      <div class="search-wrap">
-        <input id="searchInput" type="search" autocomplete="off" />
-      </div>
-      <div class="lang-switch" aria-label="Language">
-        <button class="lang-btn active" data-lang="uz">UZ</button>
-        <button class="lang-btn" data-lang="en">EN</button>
-        <button class="lang-btn" data-lang="ru">RU</button>
-      </div>
+  <header class="topbar">
+    <div class="lang-switch" aria-label="Language switcher">
+      <button class="lang-btn active" data-lang="uz">UZ</button>
+      <button class="lang-btn" data-lang="en">EN</button>
+      <button class="lang-btn" data-lang="ru">RU</button>
     </div>
+    <div class="glass studio-badge">Karimov studio</div>
   </header>
 
-  <main id="app"></main>
+  <main class="container" id="app"></main>
+
+  <nav class="dock-wrap" aria-label="Bottom navigation">
+    <div class="glass dock">
+      <button class="dock-btn active" id="navHome" type="button">
+        <span>🏠</span>
+        <span id="lblHome">Asosiy</span>
+      </button>
+      <button class="dock-btn" id="navSearch" type="button">
+        <span>🔍</span>
+        <span id="lblSearch">Qidiruv</span>
+      </button>
+    </div>
+  </nav>
 
   <script>
-    // Fayl manzillarini (downloads/...) o'zingizning APK/ZIP fayllaringizga moslang
+    // O'zingizning ilovalaringizni shu yerga qo'shing (MB yozilmaydi)
     const APPS = [
       {
-        id: "poly-zombie",
-        title: "Poly Zombie",
-        version: "v1.0",
-        size: "42 MB",
-        platform: "Android / Web",
-        gradient: "linear-gradient(135deg, #16a34a, #0f766e)",
-        icon: "PZ",
-        downloadUrl: "./downloads/poly-zombie.apk",
-        fileName: "poly-zombie.apk",
-        category: { uz: "Omon qolish", en: "Survival", ru: "Выживание" },
-        short: {
-          uz: "Past poligonli zombi shooter o'yini.",
-          en: "Low-poly zombie survival shooter.",
-          ru: "Low-poly зомби-шутер на выживание."
-        },
-        desc: {
-          uz: "Zombi to'lqinlariga qarshi kurashing, qurollarni yangilang va tez o'yin rejimida omon qoling.",
-          en: "Fight zombie waves, upgrade weapons, and survive fast-paced arenas.",
-          ru: "Сражайтесь с волнами зомби, улучшайте оружие и выживайте на аренах."
-        }
+        id: "polyzombie",
+        name: "Polyzombie",
+        image: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=600&auto=format&fit=crop",
+        downloadUrl: "./apk/polyzombie.apk"
       },
       {
-        id: "poly-strike",
-        title: "Poly Strike",
-        version: "v1.0",
-        size: "48 MB",
-        platform: "Android / Web",
-        gradient: "linear-gradient(135deg, #2563eb, #7c3aed)",
-        icon: "PS",
-        downloadUrl: "./downloads/poly-strike.apk",
-        fileName: "poly-strike.apk",
-        category: { uz: "Action", en: "Action", ru: "Экшен" },
-        short: {
-          uz: "Dinamik taktik va tezkor otishma o'yini.",
-          en: "Fast-paced tactical poly shooter.",
-          ru: "Динамичный тактический шутер."
-        },
-        desc: {
-          uz: "Qisqa raundlar, qulay boshqaruv va yengil optimallashtirilgan Poly Strike versiyasi.",
-          en: "Short rounds, responsive controls, and lightweight optimization for Poly Strike.",
-          ru: "Короткие раунды, удобное управление и лёгкая оптимизация Poly Strike."
-        }
+        id: "poly-strike-3d",
+        name: "Poly Strike 3D",
+        image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?w=600&auto=format&fit=crop",
+        downloadUrl: "./apk/poly-strike-3d.apk"
+      },
+      {
+        id: "drift-zone-3d",
+        name: "Drift Zone 3D",
+        image: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=600&auto=format&fit=crop",
+        downloadUrl: "./apk/drift-zone-3d.apk"
+      },
+      {
+        id: "backrooms-signal-3d",
+        name: "BACKROOMS: SIGNAL 3D",
+        image: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=600&auto=format&fit=crop",
+        downloadUrl: "./apk/backrooms-signal-3d.apk"
       }
     ];
 
-    const UI = {
+    const I18N = {
       uz: {
-        title: "Ilovalar va o'yinlar",
-        search: "Ilova yoki o'yin qidirish...",
-        empty: "Hech narsa topilmadi.",
-        back: "Bosh menyuga qaytish",
+        home: "Asosiy",
+        search: "Qidiruv",
+        searchPlaceholder: "Ilova nomini yozing...",
+        back: "Orqaga",
         download: "Yuklab olish",
-        downloading: "Yuklab olish boshlandi:",
-        comments: "Kommentariyalar",
-        namePh: "Ismingiz (ixtiyoriy)",
-        commentPh: "Kommentariya yozing...",
+        ratingTitle: "Baholash",
+        ratingMeta: (avg, count) => `O‘rtacha: ${avg} / 5 (${count} ta baho)`,
+        commentsTitle: "Kommentlar",
+        namePlaceholder: "Ismingiz",
+        commentPlaceholder: "Komment yozing...",
         send: "Yuborish",
-        noComments: "Hali kommentariya yo'q. Birinchi bo'lib yozing!",
-        anon: "Mehmon",
-        del: "O'chirish",
-        version: "Versiya",
-        size: "Hajm",
-        platform: "Platforma"
+        noComments: "Hali komment yo‘q. Birinchi bo‘lib yozing!",
+        notFound: "Ilova topilmadi."
       },
       en: {
-        title: "Apps & Games",
-        search: "Search apps or games...",
-        empty: "Nothing found.",
-        back: "Back to home",
+        home: "Home",
+        search: "Search",
+        searchPlaceholder: "Search app name...",
+        back: "Back",
         download: "Download",
-        downloading: "Download started:",
-        comments: "Comments",
-        namePh: "Your name (optional)",
-        commentPh: "Write a comment...",
-        send: "Post comment",
+        ratingTitle: "Rating",
+        ratingMeta: (avg, count) => `Average: ${avg} / 5 (${count} ratings)`,
+        commentsTitle: "Comments",
+        namePlaceholder: "Your name",
+        commentPlaceholder: "Write a comment...",
+        send: "Post",
         noComments: "No comments yet. Be the first!",
-        anon: "Guest",
-        del: "Delete",
-        version: "Version",
-        size: "Size",
-        platform: "Platform"
+        notFound: "No apps found."
       },
       ru: {
-        title: "Приложения и игры",
-        search: "Поиск приложений или игр...",
-        empty: "Ничего не найдено.",
-        back: "На главную",
+        home: "Главная",
+        search: "Поиск",
+        searchPlaceholder: "Введите название приложения...",
+        back: "Назад",
         download: "Скачать",
-        downloading: "Загрузка началась:",
-        comments: "Комментарии",
-        namePh: "Ваше имя (необязательно)",
-        commentPh: "Напишите комментарий...",
+        ratingTitle: "Оценка",
+        ratingMeta: (avg, count) => `Средняя: ${avg} / 5 (${count} оценок)`,
+        commentsTitle: "Комментарии",
+        namePlaceholder: "Ваше имя",
+        commentPlaceholder: "Напишите комментарий...",
         send: "Отправить",
         noComments: "Комментариев пока нет. Будьте первым!",
-        anon: "Гость",
-        del: "Удалить",
-        version: "Версия",
-        size: "Размер",
-        platform: "Платформа"
+        notFound: "Приложения не найдены."
       }
     };
 
-    let lang = localStorage.getItem("polystore_lang") || "uz";
-    let query = "";
-    let activeAppId = null;
+    const STORAGE_KEY = "karimov_studio_store_v1";
 
-    const appEl = document.getElementById("app");
-    const searchInput = document.getElementById("searchInput");
+    let state = {
+      lang: "uz",
+      tab: "home", // "home" | "search"
+      query: "",
+      selectedAppId: null,
+      store: loadStore()
+    };
 
-    function esc(str) {
-      return String(str).replace(/[&<>"']/g, (m) => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      }[m]));
-    }
-
-    function getComments(appId) {
+    function loadStore() {
       try {
-        return JSON.parse(localStorage.getItem("polystore_comments_" + appId) || "[]");
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
       } catch {
-        return [];
+        return {};
       }
     }
 
-    function saveComments(appId, list) {
-      localStorage.setItem("polystore_comments_" + appId, JSON.stringify(list));
+    function saveStore() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state.store));
     }
 
-    function syncLangButtons() {
+    function getAppStore(id) {
+      if (!state.store[id]) {
+        state.store[id] = { ratings: [], comments: [] };
+      }
+      return state.store[id];
+    }
+
+    function t() {
+      return I18N[state.lang] || I18N.uz;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderDock() {
+      const tr = t();
+      document.getElementById("lblHome").textContent = tr.home;
+      document.getElementById("lblSearch").textContent = tr.search;
+      document.getElementById("navHome").classList.toggle("active", state.tab === "home" && !state.selectedAppId);
+      document.getElementById("navSearch").classList.toggle("active", state.tab === "search" && !state.selectedAppId);
+
       document.querySelectorAll(".lang-btn").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.lang === lang);
+        btn.classList.toggle("active", btn.dataset.lang === state.lang);
       });
-      searchInput.placeholder = UI[lang].search;
-      document.documentElement.lang = lang;
     }
 
     function render() {
-      syncLangButtons();
-      if (activeAppId) {
-        const item = APPS.find((a) => a.id === activeAppId);
-        if (item) {
-          renderDetail(item);
-          return;
+      renderDock();
+      const tr = t();
+      const root = document.getElementById("app");
+
+      if (state.selectedAppId) {
+        const app = APPS.find((a) => a.id === state.selectedAppId);
+        if (!app) {
+          state.selectedAppId = null;
+          return render();
         }
-        activeAppId = null;
+        const data = getAppStore(app.id);
+        const count = data.ratings.length;
+        const avg = count
+          ? (data.ratings.reduce((s, n) => s + n, 0) / count).toFixed(1)
+          : "0.0";
+        const lastStar = count ? data.ratings[data.ratings.length - 1] : 0;
+
+        root.innerHTML = `
+          <button class="back-btn" id="backBtn" type="button">← ${tr.back}</button>
+          <section class="glass detail-card">
+            <div class="detail-head">
+              <img src="${escapeHtml(app.image)}" alt="${escapeHtml(app.name)}" />
+              <div>
+                <h1 class="detail-title">${escapeHtml(app.name)}</h1>
+                <a class="download-btn" href="${escapeHtml(app.downloadUrl)}" download>⬇ ${tr.download}</a>
+              </div>
+            </div>
+
+            <div class="section-box">
+              <h2 style="margin:0 0 8px;font-size:17px;">${tr.ratingTitle}</h2>
+              <div class="stars" id="starBox" role="radiogroup" aria-label="${tr.ratingTitle}">
+                ${[1, 2, 3, 4, 5]
+                  .map((n) => `<span class="star ${n <= lastStar ? "active" : ""}" data-val="${n}">★</span>`)
+                  .join("")}
+              </div>
+              <div class="rating-meta">${tr.ratingMeta(avg, count)}</div>
+            </div>
+
+            <div class="section-box">
+              <h2 style="margin:0 0 6px;font-size:17px;">${tr.commentsTitle}</h2>
+              <form class="comment-form" id="commentForm">
+                <input type="text" id="authorInput" placeholder="${tr.namePlaceholder}" required />
+                <textarea id="commentInput" placeholder="${tr.commentPlaceholder}" required></textarea>
+                <button class="submit-btn" type="submit">${tr.send}</button>
+              </form>
+
+              <div class="comments-list">
+                ${
+                  data.comments.length
+                    ? data.comments
+                        .slice()
+                        .reverse()
+                        .map(
+                          (c) => `
+                        <div class="comment-item">
+                          <div class="comment-author">${escapeHtml(c.author)}</div>
+                          <p class="comment-text">${escapeHtml(c.text)}</p>
+                        </div>
+                      `
+                        )
+                        .join("")
+                    : `<div class="empty">${tr.noComments}</div>`
+                }
+              </div>
+            </div>
+          </section>
+        `;
+
+        document.getElementById("backBtn").onclick = () => {
+          state.selectedAppId = null;
+          render();
+        };
+
+        document.querySelectorAll("#starBox .star").forEach((star) => {
+          star.onclick = () => {
+            const val = Number(star.dataset.val);
+            data.ratings.push(val);
+            saveStore();
+            render();
+          };
+        });
+
+        document.getElementById("commentForm").onsubmit = (e) => {
+          e.preventDefault();
+          const author = document.getElementById("authorInput").value.trim();
+          const textVal = document.getElementById("commentInput").value.trim();
+          if (!author || !textVal) return;
+          data.comments.push({ author, text: textVal, ts: Date.now() });
+          saveStore();
+          render();
+        };
+        return;
       }
-      renderHome();
+
+      const q = state.query.trim().toLowerCase();
+      const filtered =
+        state.tab === "search" && q
+          ? APPS.filter((a) => a.name.toLowerCase().includes(q))
+          : APPS;
+
+      const searchHtml =
+        state.tab === "search"
+          ? `
+            <div class="glass search-box">
+              <span>🔍</span>
+              <input id="searchInput" type="search" value="${escapeHtml(state.query)}" placeholder="${tr.searchPlaceholder}" autofocus />
+            </div>
+          `
+          : "";
+
+      const gridHtml = filtered.length
+        ? `
+          <div class="grid">
+            ${filtered
+              .map(
+                (app) => `
+              <div class="glass app-tile" data-id="${escapeHtml(app.id)}">
+                <img src="${escapeHtml(app.image)}" alt="${escapeHtml(app.name)}" loading="lazy" />
+                <div class="app-name">${escapeHtml(app.name)}</div>
+              </div>
+            `
+              )
+              .join("")}
+          </div>
+        `
+        : `<div class="empty">${tr.notFound}</div>`;
+
+      root.innerHTML = searchHtml + gridHtml;
+
+      const searchInput = document.getElementById("searchInput");
+      if (searchInput) {
+        searchInput.oninput = (e) => {
+          state.query = e.target.value;
+          const nextFiltered = state.query.trim()
+            ? APPS.filter((a) => a.name.toLowerCase().includes(state.query.trim().toLowerCase()))
+            : APPS;
+          const gridEl = root.querySelector(".grid, .empty");
+          if (gridEl) {
+            gridEl.outerHTML = nextFiltered.length
+              ? `
+                <div class="grid">
+                  ${nextFiltered
+                    .map(
+                      (app) => `
+                    <div class="glass app-tile" data-id="${escapeHtml(app.id)}">
+                      <img src="${escapeHtml(app.image)}" alt="${escapeHtml(app.name)}" loading="lazy" />
+                      <div class="app-name">${escapeHtml(app.name)}</div>
+                    </div>
+                  `
+                    )
+                    .join("")}
+                </div>
+              `
+              : `<div class="empty">${tr.notFound}</div>`;
+            bindTiles();
+          }
+        };
+      }
+
+      bindTiles();
     }
 
-    function renderHome() {
-      const t = UI[lang];
-      const q = query.trim().toLowerCase();
-      const filtered = APPS.filter((a) =>
-        a.title.toLowerCase().includes(q) ||
-        a.category[lang].toLowerCase().includes(q) ||
-        a.short[lang].toLowerCase().includes(q)
-      );
-
-      appEl.innerHTML = `
-        <h1 class="section-title">${t.title}</h1>
-        ${
-          filtered.length === 0
-            ? `<p class="empty">${t.empty}</p>`
-            : `<div class="grid">
-                ${filtered.map((a) => `
-                  <article class="card" data-id="${a.id}">
-                    <div class="cover" style="background:${a.gradient}">${a.icon}</div>
-                    <div class="card-body">
-                      <div class="card-top">
-                        <h3>${esc(a.title)}</h3>
-                        <span class="badge">${esc(a.category[lang])}</span>
-                      </div>
-                      <p class="card-desc">${esc(a.short[lang])}</p>
-                      <div class="card-meta">
-                        <span>${a.version}</span>
-                        <span>${a.size}</span>
-                      </div>
-                    </div>
-                  </article>
-                `).join("")}
-              </div>`
-        }
-      `;
-
-      appEl.querySelectorAll(".card").forEach((card) => {
-        card.addEventListener("click", () => {
-          activeAppId = card.dataset.id;
+    function bindTiles() {
+      document.querySelectorAll(".app-tile").forEach((tile) => {
+        tile.onclick = () => {
+          state.selectedAppId = tile.dataset.id;
           render();
           window.scrollTo({ top: 0, behavior: "smooth" });
-        });
+        };
       });
     }
 
-    function renderDetail(a) {
-      const t = UI[lang];
-      const comments = getComments(a.id);
-
-      appEl.innerHTML = `
-        <button class="back-btn" id="backBtn">← ${t.back}</button>
-        <section class="detail-box">
-          <div class="detail-cover" style="background:${a.gradient}">${a.icon}</div>
-          <div class="detail-content">
-            <div class="detail-header">
-              <div>
-                <h1>${esc(a.title)}</h1>
-                <p class="card-meta" style="gap:14px;justify-content:flex-start;margin-top:6px;">
-                  <span>${t.version}: <b>${esc(a.version)}</b></span>
-                  <span>${t.size}: <b>${esc(a.size)}</b></span>
-                  <span>${t.platform}: <b>${esc(a.platform)}</b></span>
-                </p>
-              </div>
-              <button class="download-btn" id="dlBtn">⬇ ${t.download}</button>
-            </div>
-            <p>${esc(a.desc[lang])}</p>
-            <div class="status-msg" id="dlStatus"></div>
-          </div>
-        </section>
-
-        <section class="comments-box">
-          <h2>${t.comments} (${comments.length})</h2>
-          <form class="comment-form" id="commentForm">
-            <input id="cAuthor" type="text" maxlength="40" placeholder="${t.namePh}" />
-            <textarea id="cText" required maxlength="500" placeholder="${t.commentPh}"></textarea>
-            <button class="submit-btn" type="submit">${t.send}</button>
-          </form>
-          <div id="commentList">
-            ${
-              comments.length === 0
-                ? `<p class="empty">${t.noComments}</p>`
-                : comments.map((c) => `
-                    <div class="comment-item" data-cid="${c.id}">
-                      <div class="comment-head">
-                        <span class="comment-author">${esc(c.author || t.anon)}</span>
-                        <div>
-                          <span>${esc(c.date)}</span>
-                          <button class="del-btn" data-del="${c.id}">${t.del}</button>
-                        </div>
-                      </div>
-                      <p>${esc(c.text)}</p>
-                    </div>
-                  `).join("")
-            }
-          </div>
-        </section>
-      `;
-
-      document.getElementById("backBtn").addEventListener("click", () => {
-        activeAppId = null;
-        render();
-      });
-
-      document.getElementById("dlBtn").addEventListener("click", () => {
-        const link = document.createElement("a");
-        link.href = a.downloadUrl;
-        link.download = a.fileName;
-        document.body.appendChild(link);
-        link.click();
-        link.remove();
-        document.getElementById("dlStatus").textContent = `${t.downloading} ${a.fileName}`;
-      });
-
-      document.getElementById("commentForm").addEventListener("submit", (e) => {
-        e.preventDefault();
-        const author = document.getElementById("cAuthor").value.trim();
-        const text = document.getElementById("cText").value.trim();
-        if (!text) return;
-
-        const next = [{
-          id: Date.now().toString(36),
-          author,
-          text,
-          date: new Date().toLocaleString()
-        }, ...getComments(a.id)];
-
-        saveComments(a.id, next);
-        renderDetail(a);
-      });
-
-      document.querySelectorAll(".del-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const next = getComments(a.id).filter((c) => c.id !== btn.dataset.del);
-          saveComments(a.id, next);
-          renderDetail(a);
-        });
-      });
-    }
-
-    document.getElementById("homeLink").addEventListener("click", () => {
-      activeAppId = null;
-      query = "";
-      searchInput.value = "";
+    document.getElementById("navHome").onclick = () => {
+      state.selectedAppId = null;
+      state.tab = "home";
       render();
-    });
+    };
 
-    searchInput.addEventListener("input", (e) => {
-      query = e.target.value;
-      activeAppId = null;
+    document.getElementById("navSearch").onclick = () => {
+      state.selectedAppId = null;
+      state.tab = "search";
       render();
-    });
+    };
 
     document.querySelectorAll(".lang-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        lang = btn.dataset.lang;
-        localStorage.setItem("polystore_lang", lang);
+      btn.onclick = () => {
+        state.lang = btn.dataset.lang;
         render();
-      });
+      };
     });
 
     render();
